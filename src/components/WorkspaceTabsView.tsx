@@ -579,7 +579,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
 
             {/* Right Segmented Amber Stat Panel + Selected Part Readout + Glass CTA */}
             <aside className="land:col-start-3 land:row-start-1 land:self-center land:p-0! land:pr-2 land:max-h-full land:min-h-0 desk:absolute desk:right-3 lg:right-4 desk:top-1/2 desk:-translate-y-1/2 desk:w-[228px] lg:w-[254px] desk:max-h-[calc(100%-20px)] desk:overflow-y-auto no-scrollbar desk:z-10 px-3 pb-3 pt-1 desk:p-0 shrink-0">
-              <div className="rounded-2xl glass-panel p-3 space-y-2.5 land:p-2! land:space-y-1.5!">
+              <div className="rounded-2xl panel-frame p-3 space-y-2.5 land:p-2! land:space-y-1.5!">
                 <div className="grid grid-cols-2 desk:grid-cols-1 land:grid-cols-2! gap-x-3.5 gap-y-2 land:gap-x-2! land:gap-y-1!">
                   <SegmentedStatBar label="ENGINE" valueText={`${statTorque.toFixed(2)}x`} fillCount={engineSegments} />
                   <SegmentedStatBar label="SPEED" valueText={`${statSpeedKmh} km/h`} fillCount={speedSegments} />
@@ -655,7 +655,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                     onClick={primaryCta.onClick}
                     className={`w-full min-h-[42px] land:min-h-[36px]! rounded-xl flex items-center justify-center gap-2 px-4 font-display font-black italic text-sm tracking-wider uppercase whitespace-nowrap ${
                       primaryCta.tone === 'amber'
-                        ? 'glass-cta text-white cursor-pointer'
+                        ? 'btn-go text-white cursor-pointer'
                         : primaryCta.tone === 'equipped'
                           ? 'glass-btn-emerald text-emerald-200 cursor-default'
                           : 'bg-white/5 border border-white/12 text-slate-400 cursor-not-allowed'
