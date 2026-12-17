@@ -824,7 +824,7 @@ export class TownLife {
       moveZ /= len;
 
       const jogging = isAvoiding && tDist < 6.4;
-      const stepSpeed = jogging ? w.speed * 1.95 : w.speed;
+      const stepSpeed = jogging ? w.speed * 1.7 : w.speed;
       w.group.position.x += moveX * stepSpeed * dt;
       w.group.position.z += moveZ * stepSpeed * dt;
 
@@ -834,7 +834,7 @@ export class TownLife {
       w.group.rotation.y = w.yaw;
 
       // Realistic Bipedal Gait Cycle: Hip Swing + Knee Bend + Stride Bounce + Torso Twist + Elbow Flex
-      w.phase += dt * stepSpeed * (jogging ? 4.4 : 3.5);
+      w.phase += dt * stepSpeed * (jogging ? 2.7 : 3.4);
       const strideAmp = jogging ? 0.72 : 0.54;
       const swing = Math.sin(w.phase) * strideAmp;
       w.legL.rotation.x = swing;

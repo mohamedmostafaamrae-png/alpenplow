@@ -2125,7 +2125,7 @@ export class GameEngine {
     let pitchKick = 0;
     let rollKick = 0;
 
-    const applyImpulse = (nx: number, nz: number, arm: number, bounce = 1.26, scrape = 0.14) => {
+    const applyImpulse = (nx: number, nz: number, arm: number, bounce = 1.18, scrape = 0.3) => {
       const vn = this.velX * nx + this.velZ * nz;
       if (vn < 0) {
         const tx = -nz;
@@ -2162,26 +2162,26 @@ export class GameEngine {
       const pz = this.truckZ + fwdZ * arm;
       if (px - pad < minX) {
         this.truckX += minX - (px - pad);
-        applyImpulse(1, 0, arm, 1.3, 0.12);
+        applyImpulse(1, 0, arm, 1.18, 0.3);
         hitHeavyWall = true;
         contactX = minX;
         contactZ = pz;
       } else if (px + pad > maxX) {
         this.truckX += maxX - (px + pad);
-        applyImpulse(-1, 0, arm, 1.3, 0.12);
+        applyImpulse(-1, 0, arm, 1.18, 0.3);
         hitHeavyWall = true;
         contactX = maxX;
         contactZ = pz;
       }
       if (pz - pad < minZ) {
         this.truckZ += minZ - (pz - pad);
-        applyImpulse(0, 1, arm, 1.3, 0.12);
+        applyImpulse(0, 1, arm, 1.18, 0.3);
         hitHeavyWall = true;
         contactX = px;
         contactZ = minZ;
       } else if (pz + pad > maxZ) {
         this.truckZ += maxZ - (pz + pad);
-        applyImpulse(0, -1, arm, 1.3, 0.12);
+        applyImpulse(0, -1, arm, 1.18, 0.3);
         hitHeavyWall = true;
         contactX = px;
         contactZ = maxZ;
@@ -2210,7 +2210,7 @@ export class GameEngine {
           this.truckZ += nz * (radius - dist);
           contactX = closestX;
           contactZ = closestZ;
-          applyImpulse(nx, nz, arm, 1.28, 0.16);
+          applyImpulse(nx, nz, arm, 1.18, 0.3);
           hitHeavyWall = true;
         }
       }
@@ -2240,7 +2240,7 @@ export class GameEngine {
 
           const vn = this.velX * nx + this.velZ * nz;
           if (vn < 0) {
-            applyImpulse(nx, nz, arm, 1.24, 0.14);
+            applyImpulse(nx, nz, arm, 1.18, 0.3);
             const impactNorm = Math.min(1.2, Math.abs(vn) / 9.5);
             if (c.kind === 'tree' && typeof c.targetIndex === 'number') {
               const tree = this.town.interactiveTrees[c.targetIndex];

@@ -451,9 +451,9 @@ export function getUpgradeCost(spec: UpgradeSpec, currentLevel: number): number 
  * player quits or restarts the stage.
  */
 export const ECONOMY = {
-  perClearedCell: 0.24,
-  villagerTip: 10,
-  snowdriftBust: 14,
+  perClearedCell: 0.17,
+  villagerTip: 7,
+  snowdriftBust: 9,
   driftBankRatio: 0.3,
-  stageBonusScale: 0.6,
+  stageBonusScale: 0.45,
 } as const;
