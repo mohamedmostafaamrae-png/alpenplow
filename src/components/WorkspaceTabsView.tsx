@@ -209,6 +209,17 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
   const [selectedStageIdx, setSelectedStageIdx] = useState<number>(currentShiftIndex);
   const [confirmReset, setConfirmReset] = useState(false);
   const [setTab, setSetTab] = useState<'controls' | 'audio' | 'graphics'>('controls');
+  useEffect(() => {
+    const sync = (el: HTMLInputElement) => {
+      const min = Number(el.min || 0), max = Number(el.max || 100);
+      el.style.setProperty('--fill', `${((Number(el.value) - min) / (max - min || 1)) * 100}%`);
+    };
+    const all = () => document.querySelectorAll<HTMLInputElement>('.settings-frame input[type="range"]').forEach(sync);
+    all();
+    const onInput = (e: Event) => { if ((e.target as HTMLElement)?.matches?.('.settings-frame input[type="range"]')) sync(e.target as HTMLInputElement); };
+    document.addEventListener('input', onInput);
+    return () => document.removeEventListener('input', onInput);
+  });
   const carouselRef = useRef<HTMLDivElement | null>(null);
 
   const focusCameraOn = (part: GarageFocusPart) => {
