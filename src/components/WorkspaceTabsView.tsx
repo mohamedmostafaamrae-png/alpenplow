@@ -207,6 +207,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
   const [focusNonce, setFocusNonce] = useState(0);
   const [selectedStageIdx, setSelectedStageIdx] = useState<number>(currentShiftIndex);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [setTab, setSetTab] = useState<'controls' | 'audio' | 'graphics'>('controls');
   const carouselRef = useRef<HTMLDivElement | null>(null);
 
   const focusCameraOn = (part: GarageFocusPart) => {
@@ -1139,10 +1140,27 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
 
       {/* TAB 3: SETTINGS */}
       {activeTab === 'settings' && (
-        <main className="flex-1 overflow-y-auto no-scrollbar">
-          <div className="max-w-6xl mx-auto w-full px-3.5 sm:px-6 py-4 sm:py-6 land:py-2! space-y-4 land:space-y-2!">
+        <main className="flex-1 min-h-0 overflow-hidden">
+          <div className="settings-frame mx-auto w-full max-w-5xl h-full flex flex-col">
+            <div className="settings-head shrink-0">
+              <img src={`${import.meta.env.BASE_URL}assets/branding/icons/settings.png`} alt="" className="w-9 h-9 land:w-8 land:h-8 object-contain" draggable={false} />
+              <span className="font-display font-black italic text-xl land:text-lg tracking-wide text-white">SETTINGS</span>
+            </div>
+            <div className="flex-1 min-h-0 flex gap-2.5 land:gap-2 px-3 sm:px-4 pt-2.5 pb-2">
+              <nav className="shrink-0 w-[112px] sm:w-[150px] flex flex-col gap-2 land:gap-1.5" aria-label="Settings sections">
+                {([['controls','Controls','start'],['audio','Audio','radio'],['graphics','Graphics','camera']] as const).map(([id,label,ic]) => (
+                  <button key={id} type="button" onClick={() => setSetTab(id)} aria-pressed={setTab===id}
+                    className="tile cursor-pointer min-h-[44px] land:min-h-[40px]! px-2 flex items-center gap-2 font-display font-extrabold text-xs text-white"
+                    data-active={setTab===id}>
+                    <img src={`${import.meta.env.BASE_URL}assets/branding/icons/${ic}.png`} alt="" className="w-7 h-7 object-contain shrink-0" draggable={false} />
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </nav>
+              <div className="flex-1 min-w-0 overflow-y-auto no-scrollbar">
+          <div className="space-y-3 land:space-y-2!">
             <div className="grid grid-cols-1 lg:grid-cols-2 land:grid-cols-2! gap-4 land:gap-2! items-stretch">
-              <div className="p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4">
+              <div className={`${setTab==='controls'?'':'hidden'} p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4`}>
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-sm sm:text-base font-display font-bold text-white">
                     <img src={`${import.meta.env.BASE_URL}assets/branding/icons/settings.png`} alt="" className="w-7 h-7 object-contain shrink-0" draggable={false} />
@@ -1205,7 +1223,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4">
+              <div className={`${setTab==='controls'?'':'hidden'} p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4`}>
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-sm sm:text-base font-display font-bold text-white">
                     <img src={`${import.meta.env.BASE_URL}assets/branding/icons/map.png`} alt="" className="w-7 h-7 object-contain shrink-0" draggable={false} />
@@ -1253,7 +1271,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4">
+              <div className={`${setTab==='audio'?'':'hidden'} land:col-span-2! p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4`}>
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-sm sm:text-base font-display font-bold text-white">
@@ -1328,7 +1346,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                         onChangeMusicVolume(v);
                       }}
                       aria-label="Music Volume"
-                      className="flex-1 accent-emerald-400 cursor-pointer"
+                      className="flex-1 accent-amber-400 cursor-pointer"
                     />
                     <span className="font-mono-tabular text-xs font-bold text-white w-11 text-right">
                       {musicEnabled ? `${musicVolume}%` : 'Off'}
@@ -1361,7 +1379,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4">
+              <div className={`${setTab==='graphics'?'':'hidden'} land:col-span-2! p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4`}>
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-sm sm:text-base font-display font-bold text-white">
                     <img src={`${import.meta.env.BASE_URL}assets/branding/icons/camera.png`} alt="" className="w-7 h-7 object-contain shrink-0" draggable={false} />
@@ -1435,7 +1453,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                     value={Math.round(cameraZoom * 100)}
                     onChange={(e) => onChangeZoom(Number(e.target.value) / 100)}
                     aria-label="Camera Distance"
-                    className="w-full accent-sky-400 cursor-pointer"
+                    className="w-full accent-amber-400 cursor-pointer"
                   />
                 </div>
 
@@ -1478,7 +1496,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl glass-card flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className={`${setTab==='controls'?'':'hidden'} p-4 rounded-2xl glass-card flex flex-wrap items-center justify-between gap-3 text-xs`}>
               <span className="inline-flex items-center gap-1.5 font-display font-bold text-white">
                 <Keyboard className="w-4 h-4 text-amber-300" />
                 Controls
@@ -1494,6 +1512,9 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                 <span><strong className="text-amber-300">Tab</strong> Garage</span>
               </div>
             </div>
+          </div>
+          </div>
+          </div>
           </div>
         </main>
       )}
