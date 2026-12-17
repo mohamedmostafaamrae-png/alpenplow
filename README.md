@@ -1,20 +1,12 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Alpenplow
 
-# Run and deploy your AI Studio app
+A 3D snow-plowing game: clear roads, earn coins after each stage, and upgrade your fleet.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/ba637ddf-e54f-4bc8-b7ed-fc04becc0f42
+    npm install
+    npm run dev
 
-## Run Locally
+## Build for Android
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+See [README-ANDROID.md](README-ANDROID.md). Pushing to `main` also builds a debug APK through GitHub Actions.
