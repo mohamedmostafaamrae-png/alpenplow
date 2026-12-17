@@ -123,7 +123,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   }`}
                 />
                 <span>{Math.round(hud.clearedPercent)}%</span>
-                <span className="text-slate-400">/</span>
+                <span className="text-slate-300">/</span>
                 <span className="text-amber-300">{hud.targetPercent}%</span>
               </span>
 

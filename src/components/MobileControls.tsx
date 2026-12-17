@@ -258,7 +258,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
                 fill={activeBtns.left ? '#67e8f9' : '#e2e8f0'}
               />
             </svg>
-            <span className="text-[8.5px] font-mono-tabular font-bold tracking-widest text-slate-300">
+            <span className="text-[10px] font-mono-tabular font-bold tracking-widest text-slate-300">
               LEFT
             </span>
           </button>
@@ -290,7 +290,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
                 fill={activeBtns.right ? '#67e8f9' : '#e2e8f0'}
               />
             </svg>
-            <span className="text-[8.5px] font-mono-tabular font-bold tracking-widest text-slate-300">
+            <span className="text-[10px] font-mono-tabular font-bold tracking-widest text-slate-300">
               RIGHT
             </span>
           </button>
@@ -362,7 +362,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
                 <div className="h-[2.5px] bg-slate-950 border-b border-white/20 rounded-full" />
                 <div className="h-[2.5px] bg-slate-950 border-b border-white/20 rounded-full" />
               </div>
-              <span className="text-[8.5px] font-mono-tabular font-extrabold tracking-widest">
+              <span className="text-[10px] font-mono-tabular font-extrabold tracking-widest">
                 REV
               </span>
             </button>
@@ -393,7 +393,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
                 <div className="h-[3px] bg-slate-950 border-b border-white/20 rounded-full" />
                 <div className="h-[3px] bg-slate-950 border-b border-white/20 rounded-full" />
               </div>
-              <span className="text-[8.5px] font-mono-tabular font-extrabold tracking-widest">
+              <span className="text-[10px] font-mono-tabular font-extrabold tracking-widest">
                 BRAKE
               </span>
             </button>
@@ -444,7 +444,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
             }`}
           >
             <span className="w-1.5 h-3.5 rounded-full bg-current opacity-85" />
-            <span className="text-[9.5px] font-display font-extrabold tracking-wider">DRIFT</span>
+            <span className="text-[10px] font-display font-extrabold tracking-wider">DRIFT</span>
           </button>
 
           {/* Tall Machined Brushed-Aluminum Floor Gas Pedal (arrows mode) */}
@@ -482,7 +482,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
                   <span className="w-2 h-2 rounded-full bg-slate-950/80 border border-white/25" />
                 </div>
               </div>
-              <span className="text-[9.5px] font-display font-extrabold tracking-widest">GAS</span>
+              <span className="text-[10px] font-display font-extrabold tracking-widest">GAS</span>
             </button>
           )}
         </div>

@@ -224,7 +224,7 @@ export const AnalogSpeedometer: React.FC<AnalogSpeedometerProps> = ({
                 y={labelPos.y + 3.5}
                 textAnchor="middle"
                 fill={isRed ? '#fca5a5' : '#cbd5e1'}
-                fontSize="9.5"
+                fontSize="10.5"
                 fontWeight="700"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -240,7 +240,7 @@ export const AnalogSpeedometer: React.FC<AnalogSpeedometerProps> = ({
           y="60"
           textAnchor="middle"
           fill={isDrifting ? '#fbbf24' : 'rgba(148, 163, 184, 0.25)'}
-          fontSize="7"
+          fontSize="8.5"
           fontWeight="800"
           letterSpacing="0.5"
         >
@@ -251,7 +251,7 @@ export const AnalogSpeedometer: React.FC<AnalogSpeedometerProps> = ({
           y="60"
           textAnchor="middle"
           fill={boostActive ? '#38bdf8' : 'rgba(148, 163, 184, 0.25)'}
-          fontSize="7"
+          fontSize="8.5"
           fontWeight="800"
           letterSpacing="0.5"
         >
@@ -275,7 +275,7 @@ export const AnalogSpeedometer: React.FC<AnalogSpeedometerProps> = ({
           y="128"
           textAnchor="middle"
           fill="#94a3b8"
-          fontSize="7"
+          fontSize="8.5"
           fontWeight="700"
           letterSpacing="0.8"
         >

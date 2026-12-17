@@ -565,7 +565,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                         setPreviewNextUpgrade(id === 'upgrades');
                         focusCameraOn(focus);
                       }}
-                      className={`min-h-[42px] land:min-h-[34px]! rounded-xl px-3 land:px-2.5! flex items-center justify-center desk:justify-start land:justify-start gap-2 font-display font-extrabold text-[11px] sm:text-xs tracking-wider uppercase whitespace-nowrap cursor-pointer ${
+                      className={`min-h-[42px] land:min-h-[36px]! rounded-xl px-3 land:px-2.5! flex items-center justify-center desk:justify-start land:justify-start gap-2 font-display font-extrabold text-[11px] sm:text-xs tracking-wider uppercase whitespace-nowrap cursor-pointer ${
                         active ? 'glass-btn-amber text-slate-950' : 'glass-btn text-slate-100'
                       }`}
                     >
@@ -653,7 +653,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                     type="button"
                     disabled={primaryCta.disabled}
                     onClick={primaryCta.onClick}
-                    className={`w-full min-h-[42px] land:min-h-[34px]! rounded-xl flex items-center justify-center gap-2 px-4 font-display font-black italic text-sm tracking-wider uppercase whitespace-nowrap ${
+                    className={`w-full min-h-[42px] land:min-h-[36px]! rounded-xl flex items-center justify-center gap-2 px-4 font-display font-black italic text-sm tracking-wider uppercase whitespace-nowrap ${
                       primaryCta.tone === 'amber'
                         ? 'glass-cta text-white cursor-pointer'
                         : primaryCta.tone === 'equipped'
@@ -1016,7 +1016,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                           ? 'bg-gradient-to-b from-amber-300 to-amber-500 border-white text-slate-950 scale-110 shadow-[0_0_24px_rgba(245,158,11,0.85)]'
                           : unlocked
                             ? 'bg-slate-950/90 border-amber-400/70 text-white'
-                            : 'bg-slate-950/85 border-slate-500/50 text-slate-400'
+                            : 'bg-slate-950/92 border-slate-500/50 text-slate-400'
                       }`}
                     >
                       {unlocked ? st.id : <Lock className="w-4 h-4" />}
@@ -1038,7 +1038,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                       ))}
                     </div>
 
-                    <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-slate-950/85 text-[10px] font-bold text-slate-100 whitespace-nowrap shadow">
+                    <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-slate-950/92 text-[10px] font-bold text-slate-100 whitespace-nowrap shadow">
                       {st.mapName}
                     </span>
                   </button>
@@ -1051,7 +1051,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[42px] land:min-h-[34px]! rounded-xl glass-btn px-4 flex items-center gap-1.5 font-display font-bold text-xs uppercase text-white cursor-pointer"
+                className="min-h-[42px] land:min-h-[36px]! rounded-xl glass-btn px-4 flex items-center gap-1.5 font-display font-bold text-xs uppercase text-white cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4 text-amber-300 shrink-0" />
                 <span>BACK</span>

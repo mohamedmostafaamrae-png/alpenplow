@@ -186,19 +186,19 @@ export const Minimap: React.FC<MinimapProps> = ({ hud, renderSnowLayer, compact 
         />
 
         {/* North Compass Pip */}
-        <span className="absolute top-1 left-1 px-1 rounded-sm bg-slate-950/75 text-[7.5px] font-bold tracking-wider text-cyan-300">
+        <span className="absolute top-1 left-1 px-1 rounded-sm bg-slate-950/92 text-[9px] font-bold tracking-wider text-cyan-300">
           N
         </span>
 
         {/* Stage / Expansion Tier Pip */}
-        <span className="absolute top-1 right-1 px-1 rounded-sm bg-slate-950/75 font-mono-tabular text-[7.5px] font-bold text-slate-200">
+        <span className="absolute top-1 right-1 px-1 rounded-sm bg-slate-950/92 font-mono-tabular text-[9px] font-bold text-slate-200">
           T{hud.expansionTier}
         </span>
 
         {/* Low Fuel / Refuel Overlay Badge */}
         {(lowFuel || hud.isRefueling) && (
           <span
-            className={`absolute bottom-1 left-1 inline-flex items-center gap-0.5 px-1 rounded-sm text-[7.5px] font-bold ${
+            className={`absolute bottom-1 left-1 inline-flex items-center gap-0.5 px-1 rounded-sm text-[9px] font-bold ${
               hud.isRefueling ? 'bg-emerald-600/90 text-white' : 'bg-rose-600/90 text-white'
             }`}
           >
