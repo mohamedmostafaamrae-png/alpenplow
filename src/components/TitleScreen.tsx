@@ -231,16 +231,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
       {/* Bottom-Right Frosted Glass Motto Card */}
       <div className="relative z-10 flex items-end justify-end shrink-0">
-        <div className="hidden sm:flex items-center rounded-2xl glass-panel overflow-hidden">
-          <div className="px-5 py-2.5 text-right">
-            <div className="font-display font-extrabold italic text-xs tracking-wider text-white uppercase">
-              CLEAR THE SNOW...
-            </div>
-            <div className="font-display font-extrabold italic text-xs tracking-wider text-amber-300 uppercase">
-              KEEP THE ROADS SAFE
-            </div>
+        <div className="hidden sm:flex items-center gap-3 rounded-[1.4rem] px-5 py-3 motto-card">
+          <div className="text-right leading-tight">
+            <div className="font-display font-bold text-sm text-white">Clear the snow.</div>
+            <div className="font-display font-semibold text-sm text-cyan-200">Keep the roads safe.</div>
           </div>
-          <div className="w-2 self-stretch bg-gradient-to-b from-amber-300 to-orange-500" />
+          <span aria-hidden="true" className="grid place-items-center w-9 h-9 rounded-full bg-cyan-300/20 text-cyan-100 text-lg">❄</span>
         </div>
       </div>
       {choiceOpen && (
