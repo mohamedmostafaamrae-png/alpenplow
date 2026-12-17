@@ -1,3 +1,4 @@
+import SnowBackdrop from './SnowBackdrop';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -1140,13 +1141,14 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
 
       {/* TAB 3: SETTINGS */}
       {activeTab === 'settings' && (
-        <main className="flex-1 min-h-0 overflow-hidden">
-          <div className="settings-frame mx-auto w-full max-w-5xl h-full flex flex-col">
-            <div className="settings-head shrink-0">
+        <main className="flex-1 min-h-0 overflow-hidden px-2 pb-2 pt-1 desk:px-4 desk:pb-4">
+          <div className="settings-frame relative mx-auto w-full max-w-5xl h-full flex flex-col">
+            <SnowBackdrop />
+            <div className="settings-head shrink-0 relative z-10">
               <img src={`${import.meta.env.BASE_URL}assets/branding/icons/settings.png`} alt="" className="w-9 h-9 land:w-8 land:h-8 object-contain" draggable={false} />
               <span className="font-display font-black italic text-xl land:text-lg tracking-wide text-white">SETTINGS</span>
             </div>
-            <div className="flex-1 min-h-0 flex gap-2.5 land:gap-2 px-3 sm:px-4 pt-2.5 pb-2">
+            <div className="flex-1 min-h-0 flex gap-2.5 land:gap-2 px-3 sm:px-4 pt-2.5 pb-2 relative z-10">
               <nav className="shrink-0 w-[112px] sm:w-[150px] flex flex-col gap-2 land:gap-1.5" aria-label="Settings sections">
                 {([['controls','Controls','start'],['audio','Audio','radio'],['graphics','Graphics','camera']] as const).map(([id,label,ic]) => (
                   <button key={id} type="button" onClick={() => setSetTab(id)} aria-pressed={setTab===id}
