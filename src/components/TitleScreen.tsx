@@ -208,53 +208,24 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           </span>
         </button>
 
-        {/* Stacked Frosted Glass Menu Buttons */}
-        <div className="flex flex-col gap-2 land:gap-1.5!">
-          <button
-            type="button"
-            onClick={onOpenShop}
-            className="pointer-events-auto group w-full min-h-[44px] land:min-h-[36px]! rounded-xl glass-btn px-4 flex items-center justify-between cursor-pointer"
-          >
-            <span className="flex items-center gap-3">
-              <Wrench className="w-4 h-4 text-amber-300 shrink-0" />
-              <span className="font-display font-bold text-xs sm:text-sm tracking-wider uppercase text-white group-hover:text-amber-200">
-                GARAGE
-              </span>
-            </span>
-            <span className="text-[11px] font-medium text-slate-300 truncate max-w-[130px]">
-              {vehicleName}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenStages}
-            className="pointer-events-auto group w-full min-h-[44px] land:min-h-[36px]! rounded-xl glass-btn px-4 flex items-center justify-between cursor-pointer"
-          >
-            <span className="flex items-center gap-3">
-              <MapPin className="w-4 h-4 text-sky-300 shrink-0" />
-              <span className="font-display font-bold text-xs sm:text-sm tracking-wider uppercase text-white group-hover:text-amber-200">
-                LEVELS
-              </span>
-            </span>
-            <span className="font-mono-tabular text-[11px] font-semibold text-amber-300">
-              ★ {starsEarned}/{starsTotal}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenSettings}
-            className="pointer-events-auto group w-full min-h-[44px] land:min-h-[36px]! rounded-xl glass-btn px-4 flex items-center justify-between cursor-pointer"
-          >
-            <span className="flex items-center gap-3">
-              <Settings className="w-4 h-4 text-slate-200 shrink-0" />
-              <span className="font-display font-bold text-xs sm:text-sm tracking-wider uppercase text-white group-hover:text-amber-200">
-                SETTINGS
-              </span>
-            </span>
-          </button>
-
+        {/* Icon tile row */}
+        <div className="grid grid-cols-3 gap-2.5 land:gap-2!">
+          {([
+            ['garage', 'Garage', vehicleName, onOpenShop],
+            ['map', 'Levels', `★ ${starsEarned}/${starsTotal}`, onOpenStages],
+            ['settings', 'Settings', 'Controls & audio', onOpenSettings],
+          ] as const).map(([icon, label, sub, fn]) => (
+            <button
+              key={icon}
+              type="button"
+              onClick={fn}
+              className="pointer-events-auto tile cursor-pointer flex flex-col items-center justify-center gap-0.5 px-1 py-2 land:py-1! min-h-[84px] land:min-h-[64px]!"
+            >
+              <img src={`${import.meta.env.BASE_URL}assets/branding/icons/${icon}.png`} alt="" className="tile-img land:w-9! land:h-9!" draggable={false} />
+              <span className="font-display font-extrabold italic text-xs tracking-wide text-white">{label}</span>
+              <span className="text-[10px] font-semibold text-slate-200 truncate max-w-full leading-tight">{sub}</span>
+            </button>
+          ))}
         </div>
       </div>
 

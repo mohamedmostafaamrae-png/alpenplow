@@ -544,17 +544,18 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-4 desk:grid-cols-1 land:grid-cols-1! land:gap-1.5! gap-2">
                 {(
                   [
-                    { id: 'trucks', label: 'TRUCKS', Icon: Truck, focus: 'overview' as GarageFocusPart },
-                    { id: 'upgrades', label: 'UPGRADES', Icon: Wrench, focus: selectedUpgradeKey },
-                    { id: 'wheels', label: 'TIRES', Icon: Compass, focus: 'wheels' as GarageFocusPart },
-                    { id: 'colors', label: 'COLORS', Icon: Paintbrush, focus: 'paint' as GarageFocusPart },
+                    { id: 'trucks', label: 'TRUCKS', Icon: Truck, img: 'vehicles', focus: 'overview' as GarageFocusPart },
+                    { id: 'upgrades', label: 'UPGRADES', Icon: Wrench, img: 'engine-upgrade', focus: selectedUpgradeKey },
+                    { id: 'wheels', label: 'TIRES', Icon: Compass, img: 'snow-tires', focus: 'wheels' as GarageFocusPart },
+                    { id: 'colors', label: 'COLORS', Icon: Paintbrush, img: 'snow-mode', focus: 'paint' as GarageFocusPart },
                   ] as {
                     id: GarageCategoryId;
                     label: string;
                     Icon: typeof Truck;
+                    img: string;
                     focus: GarageFocusPart;
                   }[]
-                ).map(({ id, label, Icon, focus }) => {
+                ).map(({ id, label, img, focus }) => {
                   const active = garageCat === id;
                   return (
                     <button
@@ -565,11 +566,9 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                         setPreviewNextUpgrade(id === 'upgrades');
                         focusCameraOn(focus);
                       }}
-                      className={`min-h-[42px] land:min-h-[36px]! rounded-xl px-3 land:px-2.5! flex items-center justify-center desk:justify-start land:justify-start gap-2 font-display font-extrabold text-[11px] sm:text-xs tracking-wider uppercase whitespace-nowrap cursor-pointer ${
-                        active ? 'glass-btn-amber text-slate-950' : 'glass-btn text-slate-100'
-                      }`}
+                      className="tile cursor-pointer min-h-[44px] land:min-h-[40px]! px-2 land:ml-2 flex items-center justify-start gap-2 font-display font-extrabold text-xs tracking-wide text-white" data-active={active}
                     >
-                      <Icon className="w-4 h-4 shrink-0" />
+                      <img src={`${import.meta.env.BASE_URL}assets/branding/icons/${img}.png`} alt="" className="w-8 h-8 land:w-7 land:h-7 object-contain shrink-0" draggable={false} />
                       <span>{label}</span>
                     </button>
                   );
@@ -1146,7 +1145,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
               <div className="p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4">
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-sm sm:text-base font-display font-bold text-white">
-                    <Gamepad2 className="w-4 h-4 text-amber-300 shrink-0" />
+                    <img src={`${import.meta.env.BASE_URL}assets/branding/icons/settings.png`} alt="" className="w-7 h-7 object-contain shrink-0" draggable={false} />
                     <span>Touch Controls</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1164,8 +1163,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                         onClick={() => onChangeTouchMode(opt.id)}
                         className={`min-h-[40px] px-3 rounded-xl text-xs font-bold cursor-pointer ${
                           touchMode === opt.id
-                            ? 'bg-amber-400/25 border border-amber-300/60 text-white'
-                            : 'bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10'
+                            ? 'opt-on'
+                            : 'opt-off'
                         }`}
                       >
                         {opt.label}
@@ -1176,7 +1175,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
 
                 <div className="space-y-2.5 pt-3.5 border-t border-white/10">
                   <div className="flex items-center gap-2 text-sm sm:text-base font-display font-bold text-white">
-                    <ArrowLeftRight className="w-4 h-4 text-sky-300 shrink-0" />
+                    <img src={`${import.meta.env.BASE_URL}assets/branding/icons/start.png`} alt="" className="w-7 h-7 object-contain shrink-0" draggable={false} />
                     <span>Hand Layout</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -1185,8 +1184,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                       onClick={() => onChangeControlLayout('left-steer')}
                       className={`min-h-[42px] px-3 rounded-xl text-xs font-bold border cursor-pointer ${
                         controlLayout === 'left-steer'
-                          ? 'bg-sky-400/25 border-sky-300/65 text-white'
-                          : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                          ? 'opt-on'
+                          : 'opt-off'
                       }`}
                     >
                       Left Steer
@@ -1196,8 +1195,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                       onClick={() => onChangeControlLayout('right-steer')}
                       className={`min-h-[42px] px-3 rounded-xl text-xs font-bold border cursor-pointer ${
                         controlLayout === 'right-steer'
-                          ? 'bg-sky-400/25 border-sky-300/65 text-white'
-                          : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                          ? 'opt-on'
+                          : 'opt-off'
                       }`}
                     >
                       Right Steer
@@ -1209,7 +1208,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
               <div className="p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4">
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-sm sm:text-base font-display font-bold text-white">
-                    <Compass className="w-4 h-4 text-emerald-300 shrink-0" />
+                    <img src={`${import.meta.env.BASE_URL}assets/branding/icons/map.png`} alt="" className="w-7 h-7 object-contain shrink-0" draggable={false} />
                     <span>Steering Mode</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -1218,8 +1217,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                       onClick={() => onChangeSteeringMode('camera')}
                       className={`min-h-[42px] px-3 rounded-xl text-xs font-bold border cursor-pointer ${
                         steeringMode === 'camera'
-                          ? 'bg-emerald-400/20 border-emerald-300/60 text-white'
-                          : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                          ? 'opt-on'
+                          : 'opt-off'
                       }`}
                     >
                       360° Smart
@@ -1229,8 +1228,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                       onClick={() => onChangeSteeringMode('vehicle')}
                       className={`min-h-[42px] px-3 rounded-xl text-xs font-bold border cursor-pointer ${
                         steeringMode === 'vehicle'
-                          ? 'bg-emerald-400/20 border-emerald-300/60 text-white'
-                          : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                          ? 'opt-on'
+                          : 'opt-off'
                       }`}
                     >
                       Classic Cab
@@ -1245,8 +1244,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                     onClick={onToggleInvertSteering}
                     className={`min-h-[40px] min-w-[92px] px-4 rounded-xl text-xs font-bold cursor-pointer ${
                       invertSteering
-                        ? 'bg-amber-400/30 border border-amber-300/60 text-amber-200'
-                        : 'bg-white/10 border border-white/15 text-slate-200'
+                        ? 'opt-on'
+                        : 'opt-off'
                     }`}
                   >
                     {invertSteering ? 'Inverted' : 'Normal'}
@@ -1270,8 +1269,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                       onClick={onToggleMute}
                       className={`min-h-[38px] min-w-[82px] px-3 rounded-xl text-xs font-bold cursor-pointer ${
                         muted
-                          ? 'bg-white/10 border border-white/15 text-slate-300'
-                          : 'bg-amber-400/25 border border-amber-300/50 text-amber-200'
+                          ? 'opt-off'
+                          : 'opt-on'
                       }`}
                     >
                       {muted ? 'Muted' : 'On'}
@@ -1301,7 +1300,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                 <div className="space-y-2.5 pt-3.5 border-t border-white/10">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-sm sm:text-base font-display font-bold text-white">
-                      <Music className="w-4 h-4 text-emerald-300 shrink-0" />
+                      <img src={`${import.meta.env.BASE_URL}assets/branding/icons/radio.png`} alt="" className="w-7 h-7 object-contain shrink-0" draggable={false} />
                       <span>Music</span>
                     </div>
                     <button
@@ -1310,7 +1309,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                       className={`min-h-[38px] min-w-[82px] px-3 rounded-xl text-xs font-bold cursor-pointer ${
                         musicEnabled && !muted
                           ? 'bg-emerald-400/25 border border-emerald-300/50 text-emerald-200'
-                          : 'bg-white/10 border border-white/15 text-slate-300'
+                          : 'opt-off'
                       }`}
                     >
                       {musicEnabled ? 'On' : 'Off'}
@@ -1349,8 +1348,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                           onClick={() => onChangeRadioStation(idx)}
                           className={`px-2.5 py-2 rounded-xl text-left border cursor-pointer ${
                             radioStation === idx
-                              ? 'bg-emerald-400/20 border-emerald-300/60 text-white'
-                              : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                              ? 'opt-on'
+                              : 'opt-off'
                           }`}
                         >
                           <div className="text-[11px] font-bold truncate">{st.name}</div>
@@ -1365,7 +1364,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
               <div className="p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4">
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-sm sm:text-base font-display font-bold text-white">
-                    <Monitor className="w-4 h-4 text-sky-300 shrink-0" />
+                    <img src={`${import.meta.env.BASE_URL}assets/branding/icons/camera.png`} alt="" className="w-7 h-7 object-contain shrink-0" draggable={false} />
                     <span>Graphics</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
@@ -1382,8 +1381,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                         onClick={() => onChangeQuality(opt.id)}
                         className={`min-h-[40px] px-2 rounded-xl text-xs font-bold cursor-pointer ${
                           quality === opt.id
-                            ? 'bg-sky-400/30 border border-sky-300/60 text-white'
-                            : 'bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10'
+                            ? 'opt-on'
+                            : 'opt-off'
                         }`}
                       >
                         {opt.label}
@@ -1411,8 +1410,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                         onClick={() => onChangeCameraMode(opt.id)}
                         className={`min-h-[38px] px-2 rounded-xl text-xs font-bold cursor-pointer ${
                           cameraMode === opt.id
-                            ? 'bg-sky-400/30 border border-sky-300/60 text-white'
-                            : 'bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10'
+                            ? 'opt-on'
+                            : 'opt-off'
                         }`}
                       >
                         {opt.label}
