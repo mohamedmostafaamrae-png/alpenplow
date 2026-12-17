@@ -51,15 +51,16 @@
   height: 0;
 }
 
+/* Safe-area padding that never drops below --edge (set per screen), so content is never flush to the screen edge. */
 .pt-safe {
-  padding-top: max(env(safe-area-inset-top, 0px), 0px);
+  padding-top: max(var(--edge, 0px), env(safe-area-inset-top, 0px));
 }
 .pb-safe {
-  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+  padding-bottom: max(var(--edge, 0px), env(safe-area-inset-bottom, 0px));
 }
 .px-safe {
-  padding-left: max(env(safe-area-inset-left, 0px), 0px);
-  padding-right: max(env(safe-area-inset-right, 0px), 0px);
+  padding-left: max(var(--edge, 0px), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--edge, 0px), env(safe-area-inset-right, 0px));
 }
 
 /* Luminous Frosted Glass Surfaces for Menus & Modals */

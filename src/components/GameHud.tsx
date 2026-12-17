@@ -80,7 +80,7 @@ export const GameHud: React.FC<GameHudProps> = ({
   const timeText = `${mins}:${secs.toString().padStart(2, '0')}`;
 
   return (
-    <div className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-2 sm:p-3 pt-safe pb-safe px-safe">
+    <div className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between [--edge:0.5rem] desk:[--edge:0.75rem] pt-safe pb-safe px-safe">
       {/* Top Row: Fixed Left Action/Telemetry Strip + Minimap | Fixed Right Collapsible Dock */}
       <div className="flex items-start justify-between gap-2">
         {/* Top-Left: Showcase-Inspired Quick Chips + Fixed GTA 6 Minimap */}

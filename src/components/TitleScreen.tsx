@@ -52,7 +52,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   const [choiceOpen, setChoiceOpen] = React.useState(false);
   const [confirmNew, setConfirmNew] = React.useState(false);
   return (
-    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-4 sm:p-6 md:p-8 land:p-2.5! pt-safe pb-safe px-safe overflow-y-auto no-scrollbar">
+    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between [--edge:0.75rem] desk:[--edge:1.5rem] pt-safe pb-safe px-safe overflow-y-auto no-scrollbar">
       {/* Subtle Left Vignette for Crisp Menu Contrast while Keeping 3D Snowplow & Village Wide Open */}
       <div
         className="fixed inset-0 pointer-events-none"

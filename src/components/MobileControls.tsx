@@ -89,7 +89,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-20 pointer-events-none flex items-end justify-between px-2 pb-2 sm:px-5 sm:pb-4 pb-safe px-safe ${
+      className={`fixed inset-x-0 bottom-0 z-20 pointer-events-none flex items-end justify-between [--edge:0.5rem] desk:[--edge:1.25rem] pb-safe px-safe ${
         controlLayout === 'right-steer' ? 'flex-row-reverse' : 'flex-row'
       }`}
     >

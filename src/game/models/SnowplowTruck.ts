@@ -6,6 +6,10 @@ import {
 } from '../textures';
 import { PaintId, PAINT_OPTIONS, UpgradeKey, VehicleId, VEHICLES, WheelStyleId } from '../types';
 
+function currentStyleIsTrack(style: WheelStyleId): boolean {
+  return style === 'tracks';
+}
+
 export interface WheelBuildMaterials {
   tire: THREE.Material;
   rim: THREE.Material;
@@ -1365,11 +1369,12 @@ export class SnowplowTruck {
     this.spreaderAssembly.add(heaterRing);
 
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.055, 18), this.accentMat);
-    disc.position.set(0, 0.5, -2.42);
+    this.spreaderDisc.position.set(0, 0, -2.42);
+    disc.position.set(0, 0.5, 0);
     this.spreaderDisc.add(disc);
     for (let i = 0; i < 4; i++) {
       const fin = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.075, 0.04), this.chromeMat);
-      fin.position.set(0, 0.54, -2.42);
+      fin.position.set(0, 0.54, 0);
       fin.rotation.y = (i * Math.PI) / 4;
       this.spreaderDisc.add(fin);
     }
@@ -2226,6 +2231,50 @@ export class SnowplowTruck {
     this.wheelPodRRear = rr;
   }
 
+  private readonly pivotCache = new WeakMap<THREE.Object3D, THREE.Box3>();
+
+  /** Bounding box of a group's meshes expressed in the group's own (unscaled) frame. */
+  private localBounds(group: THREE.Object3D): THREE.Box3 {
+    const cached = this.pivotCache.get(group);
+    if (cached) return cached;
+    group.updateWorldMatrix(true, true);
+    const inv = group.matrixWorld.clone().invert();
+    const box = new THREE.Box3();
+    group.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      const b = mesh.geometry.boundingBox!.clone();
+      b.applyMatrix4(inv.clone().multiply(mesh.matrixWorld));
+      box.union(b);
+    });
+    if (box.isEmpty()) box.set(new THREE.Vector3(), new THREE.Vector3());
+    this.pivotCache.set(group, box);
+    return box;
+  }
+
+  /**
+   * Scale an add-on group around an anchor point on the truck (its mounting point) instead of the
+   * truck origin, so the part grows in place and never drifts away from where it is bolted on.
+   * Assumes the group itself sits at the origin of its parent.
+   */
+  private scaleAnchored(
+    group: THREE.Object3D,
+    anchor: 'base' | 'rear-mount',
+    sx: number,
+    sy: number,
+    sz: number
+  ): void {
+    const b = this.localBounds(group);
+    const c = b.getCenter(new THREE.Vector3());
+    const px = c.x;
+    const py = b.min.y;
+    // The rear spreader is bolted on at its truck-facing (front, +z) side.
+    const pz = anchor === 'rear-mount' ? b.max.z : c.z;
+    group.scale.set(sx, sy, sz);
+    group.position.set(px * (1 - sx), py * (1 - sy), pz * (1 - sz));
+  }
+
   public applyUpgrades(
     vehicleId: VehicleId,
     bladeLevel: number,
@@ -2248,8 +2297,10 @@ export class SnowplowTruck {
     const spec = VEHICLES.find((v) => v.id === vehicleId) ?? VEHICLES[0];
     const targetWidth = spec.baseBladeWidth + (bladeLevel - 1) * 0.65;
     const widthScale = targetWidth / this.bladeBaseWidth;
-    this.bladeGroup.scale.set(widthScale, 1 + (bladeLevel - 1) * 0.055, 1 + (bladeLevel - 1) * 0.04);
-    this.bladeWingsGroup.scale.set(1, 1, 1 + (bladeLevel - 1) * 0.2);
+    // Only the width changes (the blade grows sideways about the centre line); height stays
+    // matched to the push-arm frame so the moldboard never detaches or sinks into the ground.
+    this.bladeGroup.scale.set(widthScale, 1 + (bladeLevel - 1) * 0.03, 1);
+    this.bladeWingsGroup.scale.set(1, 1, 1 + (bladeLevel - 1) * 0.08);
     if (this.bladeDeflector) {
       this.bladeDeflector.visible = bladeLevel >= 2;
     }
@@ -2258,26 +2309,34 @@ export class SnowplowTruck {
     });
 
     // 2. Engine Twin-Turbo Stacks & Hood Intercooler Scoop
-    this.turboPipesGroup.scale.set(
-      1 + (engineLevel - 1) * 0.08,
-      0.86 + engineLevel * 0.13,
-      1 + (engineLevel - 1) * 0.08
+    this.scaleAnchored(
+      this.turboPipesGroup,
+      'base',
+      1 + (engineLevel - 1) * 0.06,
+      0.92 + engineLevel * 0.08,
+      1 + (engineLevel - 1) * 0.06
     );
     if (this.turboScoopMesh) {
       this.turboScoopMesh.visible = engineLevel >= 2;
       this.turboScoopMesh.scale.setScalar(0.88 + (engineLevel - 1) * 0.12);
     }
 
-    // 3. Tires & Suspension Lift, Wide Stance & Piggyback Reservoir Shocks
-    const liftY = (tiresLevel - 1) * 0.05;
-    this.currentLiftY = liftY;
-    this.suspensionLiftGroup.position.y = liftY;
-    const stanceBonus = (tiresLevel - 1) * 0.042;
-    const tx = this.baseWheelTrackX + stanceBonus;
-    if (this.wheelPodLFront) this.wheelPodLFront.position.x = -tx;
-    if (this.wheelPodRFront) this.wheelPodRFront.position.x = tx;
-    if (this.wheelPodLRear) this.wheelPodLRear.position.x = -tx;
-    if (this.wheelPodRRear) this.wheelPodRRear.position.x = tx;
+    // 3. Tires & Suspension: the body, frame and fenders are fixed together, so the upgrade is shown
+    // with taller tyres (same width, same axle line) plus the piggyback shock reservoirs. Lifting the
+    // body or widening only the wheels used to pull the wheels away from the fenders and axles.
+    this.currentLiftY = 0;
+    this.suspensionLiftGroup.position.y = 0;
+    const tireScale = 1 + (tiresLevel - 1) * 0.015;
+    [this.wheelPodLFront, this.wheelPodRFront, this.wheelPodLRear, this.wheelPodRRear].forEach(
+      (pod) => {
+        if (!pod) return;
+        if (currentStyleIsTrack(this.currentWheelStyle)) {
+          pod.scale.set(1, 1, 1);
+        } else {
+          pod.scale.set(1, tireScale, tireScale);
+        }
+      }
+    );
     this.shockReservoirs.forEach((r) => {
       r.visible = tiresLevel >= 2;
       r.scale.setScalar(0.9 + (tiresLevel - 1) * 0.08);
@@ -2287,7 +2346,10 @@ export class SnowplowTruck {
     this.currentSpreaderLevel = spreaderLevel;
     this.spreaderAssembly.visible = spreaderLevel >= 2;
     this.spreaderDisc.visible = spreaderLevel >= 2;
-    this.spreaderAssembly.scale.setScalar(0.92 + Math.max(0, spreaderLevel - 2) * 0.09);
+    {
+      const k = 0.94 + Math.max(0, spreaderLevel - 2) * 0.05;
+      this.scaleAnchored(this.spreaderAssembly, 'rear-mount', k, k, k);
+    }
 
     // 5. Electromagnetic Coin Magnet Collector Array
     this.currentMagnetLevel = magnetLevel;
