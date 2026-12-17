@@ -162,6 +162,13 @@ export const ShiftCompleteModal: React.FC<ShiftCompleteModalProps> = ({
           </div>
         </div>
 
+        <div className="mb-3 flex items-center justify-between rounded-2xl border border-emerald-300/30 bg-emerald-400/10 px-3 py-2 text-xs font-bold">
+          <span className="text-slate-200">Paid into your wallet</span>
+          <span className="font-mono-tabular text-emerald-300">
+            +${(summary.coinsEarned + summary.bonusReward).toLocaleString()}
+          </span>
+        </div>
+
         <div className="p-3 rounded-2xl bg-white/5 border border-white/12 flex items-center gap-2.5 mb-4">
           <div className="w-8 h-8 rounded-xl bg-amber-400/20 border border-amber-300/35 flex items-center justify-center text-amber-300 shrink-0">
             <Map className="w-4 h-4" />

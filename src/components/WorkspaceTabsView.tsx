@@ -50,7 +50,6 @@ import {
   WheelStyleId,
 } from '../game/types';
 import { StageWeatherIcon, UpgradePhoto, VehicleIllustration, WheelPhoto } from './Icons';
-import { PWAInstallButton } from './PWAInstallButton';
 import { GarageFocusPart, VehiclePreviewCanvas } from './VehiclePreviewCanvas';
 
 export type WorkspaceTabId = 'mods' | 'stages' | 'settings';
@@ -413,7 +412,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
     <div className="fixed inset-0 z-30 flex flex-col bg-[#08101c] pt-safe pb-safe">
       {/* Top Glass Workspace Header */}
       <header className="w-full border-b border-white/12 bg-slate-950/88 backdrop-blur-md shrink-0 px-safe">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 land:py-1! flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
@@ -487,11 +486,11 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
 
       {/* TAB 1: GARAGE HANGAR SHOWROOM */}
       {activeTab === 'mods' && (
-        <main className="flex-1 min-h-0 flex flex-col overflow-y-auto md:overflow-hidden no-scrollbar">
+        <main className="flex-1 min-h-0 flex flex-col overflow-y-auto desk:overflow-hidden land:overflow-hidden no-scrollbar">
           {/* Responsive Stage + Floating Hangar Sidebars (md+ floating, mobile stacked cleanly without shrinking) */}
-          <div className="relative shrink-0 md:flex-1 md:min-h-0 flex flex-col md:block">
+          <div className="relative shrink-0 desk:flex-1 desk:min-h-0 flex flex-col desk:block land:flex-1 land:min-h-0 land:grid land:grid-cols-[136px_minmax(0,1fr)_216px] land:grid-rows-1">
             {/* Dedicated 3D Hangar Viewport */}
-            <div className="relative w-full h-[260px] sm:h-[310px] md:h-full shrink-0 overflow-hidden bg-[#0a1220]">
+            <div className="relative w-full h-[260px] sm:h-[310px] desk:h-full land:h-full! land:col-start-2 land:row-start-1 land:min-h-0 shrink-0 overflow-hidden bg-[#0a1220]">
               <VehiclePreviewCanvas
                 vehicleId={previewVehicle}
                 wheelStyle={previewWheel}
@@ -506,7 +505,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
               />
 
               {/* Top Rig Badge & 360 Reset Controls (centered cleanly between floating hangar rails) */}
-              <div className="absolute top-3 left-3 right-3 md:left-[168px] md:right-[252px] lg:left-[188px] lg:right-[282px] z-10 flex items-start justify-between gap-2 pointer-events-none">
+              <div className="absolute top-3 left-3 right-3 desk:left-[168px] desk:right-[252px] lg:left-[188px] lg:right-[282px] z-10 flex items-start justify-between gap-2 pointer-events-none">
                 <div className="min-w-0 max-w-full px-3.5 py-1.5 rounded-xl glass-panel">
                   <div className="font-display font-extrabold italic text-sm sm:text-base text-white leading-tight truncate">
                     {previewVehicleSpec.name}
@@ -541,8 +540,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
             </div>
 
             {/* Left Frosted Glass Category Rail (md+ Overlay, Stacked Strip on <md) */}
-            <aside className="md:absolute md:left-3 lg:left-4 md:top-1/2 md:-translate-y-1/2 md:w-[144px] lg:w-[162px] md:z-10 px-3 pt-2.5 pb-1.5 md:p-0 bg-slate-950/90 md:bg-transparent border-t md:border-0 border-white/10 shrink-0">
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-1 gap-2">
+            <aside className="land:col-start-1 land:row-start-1 land:self-center land:p-0! land:pl-2 land:bg-transparent! land:border-0! desk:absolute desk:left-3 lg:left-4 desk:top-1/2 desk:-translate-y-1/2 desk:w-[144px] lg:w-[162px] desk:z-10 px-3 pt-2.5 pb-1.5 desk:p-0 bg-slate-950/90 desk:bg-transparent border-t desk:border-0 border-white/10 shrink-0">
+              <div className="grid grid-cols-2 sm:grid-cols-4 desk:grid-cols-1 land:grid-cols-1! land:gap-1.5! gap-2">
                 {(
                   [
                     { id: 'trucks', label: 'TRUCKS', Icon: Truck, focus: 'overview' as GarageFocusPart },
@@ -566,7 +565,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                         setPreviewNextUpgrade(id === 'upgrades');
                         focusCameraOn(focus);
                       }}
-                      className={`min-h-[42px] rounded-xl px-3 flex items-center justify-center md:justify-start gap-2 font-display font-extrabold text-[11px] sm:text-xs tracking-wider uppercase whitespace-nowrap cursor-pointer ${
+                      className={`min-h-[42px] land:min-h-[34px]! rounded-xl px-3 land:px-2.5! flex items-center justify-center desk:justify-start land:justify-start gap-2 font-display font-extrabold text-[11px] sm:text-xs tracking-wider uppercase whitespace-nowrap cursor-pointer ${
                         active ? 'glass-btn-amber text-slate-950' : 'glass-btn text-slate-100'
                       }`}
                     >
@@ -579,9 +578,9 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
             </aside>
 
             {/* Right Segmented Amber Stat Panel + Selected Part Readout + Glass CTA */}
-            <aside className="md:absolute md:right-3 lg:right-4 md:top-1/2 md:-translate-y-1/2 md:w-[228px] lg:w-[254px] md:max-h-[calc(100%-20px)] md:overflow-y-auto no-scrollbar md:z-10 px-3 pb-3 pt-1 md:p-0 shrink-0">
-              <div className="rounded-2xl glass-panel p-3 space-y-2.5">
-                <div className="grid grid-cols-2 md:grid-cols-1 gap-x-3.5 gap-y-2">
+            <aside className="land:col-start-3 land:row-start-1 land:self-center land:p-0! land:pr-2 land:max-h-full land:min-h-0 desk:absolute desk:right-3 lg:right-4 desk:top-1/2 desk:-translate-y-1/2 desk:w-[228px] lg:w-[254px] desk:max-h-[calc(100%-20px)] desk:overflow-y-auto no-scrollbar desk:z-10 px-3 pb-3 pt-1 desk:p-0 shrink-0">
+              <div className="rounded-2xl glass-panel p-3 space-y-2.5 land:p-2! land:space-y-1.5!">
+                <div className="grid grid-cols-2 desk:grid-cols-1 land:grid-cols-2! gap-x-3.5 gap-y-2 land:gap-x-2! land:gap-y-1!">
                   <SegmentedStatBar label="ENGINE" valueText={`${statTorque.toFixed(2)}x`} fillCount={engineSegments} />
                   <SegmentedStatBar label="SPEED" valueText={`${statSpeedKmh} km/h`} fillCount={speedSegments} />
                   <SegmentedStatBar label="BLADE" valueText={`${statBlade.toFixed(1)}m`} fillCount={bladeSegments} />
@@ -654,7 +653,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                     type="button"
                     disabled={primaryCta.disabled}
                     onClick={primaryCta.onClick}
-                    className={`w-full min-h-[42px] rounded-xl flex items-center justify-center gap-2 px-4 font-display font-black italic text-sm tracking-wider uppercase whitespace-nowrap ${
+                    className={`w-full min-h-[42px] land:min-h-[34px]! rounded-xl flex items-center justify-center gap-2 px-4 font-display font-black italic text-sm tracking-wider uppercase whitespace-nowrap ${
                       primaryCta.tone === 'amber'
                         ? 'glass-cta text-white cursor-pointer'
                         : primaryCta.tone === 'equipped'
@@ -671,7 +670,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
           </div>
 
           {/* Bottom Horizontal Showroom Carousel (Glass Cards + 16:10 3D Framing) */}
-          <div className="relative z-20 shrink-0 bg-slate-950/92 backdrop-blur-md border-t border-white/14 px-2 sm:px-5 py-2.5">
+          <div className="relative z-20 shrink-0 bg-slate-950/92 backdrop-blur-md border-t border-white/14 px-2 sm:px-5 py-2.5 land:py-1.5!">
             <div className="max-w-5xl mx-auto flex items-stretch gap-2">
               <button
                 type="button"
@@ -700,13 +699,13 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                             setPreviewVehicle(v.id);
                             focusCameraOn('overview');
                           }}
-                          className={`w-[172px] sm:w-[196px] shrink-0 p-2 rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
+                          className={`w-[172px] sm:w-[196px] land:w-[150px]! shrink-0 p-2 land:p-1.5! land:gap-1! rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
                             selected
                               ? 'bg-amber-400/16 border-amber-300/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_20px_rgba(245,158,11,0.3)]'
                               : 'glass-card hover:border-white/35'
                           }`}
                         >
-                          <div className="w-full aspect-[16/10] shrink-0 overflow-hidden rounded-xl border border-white/15 shadow-inner">
+                          <div className="w-full aspect-[16/10] land:aspect-[16/6]! shrink-0 overflow-hidden rounded-xl border border-white/15 shadow-inner">
                             <VehicleIllustration
                               vehicleId={v.id}
                               colorHex={previewPaintOpt.hex}
@@ -756,13 +755,13 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                             setPreviewNextUpgrade(true);
                             focusCameraOn(spec.key);
                           }}
-                          className={`w-[172px] sm:w-[196px] shrink-0 p-2 rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
+                          className={`w-[172px] sm:w-[196px] land:w-[150px]! shrink-0 p-2 land:p-1.5! land:gap-1! rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
                             selected
                               ? 'bg-amber-400/16 border-amber-300/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_20px_rgba(245,158,11,0.3)]'
                               : 'glass-card hover:border-white/35'
                           }`}
                         >
-                          <div className="w-full aspect-[16/10] shrink-0 overflow-hidden rounded-xl border border-white/15 shadow-inner">
+                          <div className="w-full aspect-[16/10] land:aspect-[16/6]! shrink-0 overflow-hidden rounded-xl border border-white/15 shadow-inner">
                             <UpgradePhoto upgradeKey={spec.key} title={spec.name} />
                           </div>
                           <div className="space-y-0.5 px-0.5">
@@ -796,13 +795,13 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                             setPreviewWheel(w.id);
                             focusCameraOn('wheels');
                           }}
-                          className={`w-[172px] sm:w-[196px] shrink-0 p-2 rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
+                          className={`w-[172px] sm:w-[196px] land:w-[150px]! shrink-0 p-2 land:p-1.5! land:gap-1! rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
                             selected
                               ? 'bg-amber-400/16 border-amber-300/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_20px_rgba(245,158,11,0.3)]'
                               : 'glass-card hover:border-white/35'
                           }`}
                         >
-                          <div className="w-full aspect-[16/10] shrink-0 overflow-hidden rounded-xl border border-white/15 shadow-inner">
+                          <div className="w-full aspect-[16/10] land:aspect-[16/6]! shrink-0 overflow-hidden rounded-xl border border-white/15 shadow-inner">
                             <WheelPhoto wheelId={w.id} title={w.name} />
                           </div>
                           <div className="space-y-0.5 px-0.5">
@@ -844,14 +843,14 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                             setPreviewPaint(p.id);
                             focusCameraOn('paint');
                           }}
-                          className={`w-[172px] sm:w-[196px] shrink-0 p-2 rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
+                          className={`w-[172px] sm:w-[196px] land:w-[150px]! shrink-0 p-2 land:p-1.5! land:gap-1! rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
                             selected
                               ? 'bg-amber-400/16 border-amber-300/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_20px_rgba(245,158,11,0.3)]'
                               : 'glass-card hover:border-white/35'
                           }`}
                         >
                           <div
-                            className="w-full aspect-[16/10] shrink-0 rounded-xl border border-white/25 relative overflow-hidden"
+                            className="w-full aspect-[16/10] land:aspect-[16/6]! shrink-0 rounded-xl border border-white/25 relative overflow-hidden"
                             style={{
                               background: `linear-gradient(135deg, ${p.hex} 0%, ${p.accentHex} 100%)`,
                             }}
@@ -906,9 +905,9 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
 
       {/* TAB 2: SCENIC ALPINE LEVEL SELECT MAP (Panel 4 Showcase Layout) */}
       {activeTab === 'stages' && (
-        <main className="flex-1 overflow-y-auto no-scrollbar flex flex-col justify-between p-3 sm:p-5 gap-4 max-w-6xl mx-auto w-full">
+        <main className="flex-1 min-h-0 overflow-y-auto land:overflow-hidden no-scrollbar flex flex-col justify-between p-3 sm:p-5 land:p-2! gap-4 land:gap-2! max-w-6xl mx-auto w-full">
           {/* Winding Scenic Alpine Mountain Highway Map */}
-          <div className="relative rounded-2xl border border-white/15 bg-gradient-to-b from-[#13263e] via-[#1c3554] to-[#0e1b2d] overflow-hidden shadow-2xl min-h-[300px] sm:min-h-[360px] flex flex-col justify-between">
+          <div className="relative rounded-2xl border border-white/15 bg-gradient-to-b from-[#13263e] via-[#1c3554] to-[#0e1b2d] overflow-hidden shadow-2xl min-h-[300px] sm:min-h-[360px] land:min-h-0! land:flex-1 flex flex-col justify-between">
             {/* Illustrated Alpine Peaks, Frozen Lake, Pine Forests & Winding Road SVG */}
             <svg
               viewBox="0 0 1000 440"
@@ -990,7 +989,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
             </div>
 
             {/* Interactive Stage Nodes Overlaid Along the Winding Highway */}
-            <div className="relative z-10 flex-1 min-h-[210px]">
+            <div className="relative z-10 flex-1 min-h-[210px] land:min-h-0!">
               {SHIFTS.map((st, idx) => {
                 const pos = STAGE_NODE_COORDS[idx] ?? { x: 120 + idx * 140, y: 200 };
                 const unlocked = idx <= unlockedStageMax;
@@ -1048,11 +1047,11 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
             </div>
 
             {/* Bottom Map Action Bar: <- BACK | Selected Info | DEPLOY >> */}
-            <div className="relative z-10 px-3 sm:px-4 py-3 bg-gradient-to-t from-slate-950/95 via-slate-950/80 to-transparent flex flex-wrap items-center justify-between gap-2.5">
+            <div className="relative z-10 px-3 sm:px-4 py-3 land:py-1.5! bg-gradient-to-t from-slate-950/95 via-slate-950/80 to-transparent flex flex-wrap items-center justify-between gap-2.5">
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[42px] rounded-xl glass-btn px-4 flex items-center gap-1.5 font-display font-bold text-xs uppercase text-white cursor-pointer"
+                className="min-h-[42px] land:min-h-[34px]! rounded-xl glass-btn px-4 flex items-center gap-1.5 font-display font-bold text-xs uppercase text-white cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4 text-amber-300 shrink-0" />
                 <span>BACK</span>
@@ -1075,7 +1074,7 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                 type="button"
                 disabled={!selectedStageUnlocked}
                 onClick={() => onSelectStage(selectedStageIdx)}
-                className={`min-h-[44px] rounded-xl px-6 flex items-center gap-1.5 font-display font-black italic text-sm uppercase tracking-wider ${
+                className={`min-h-[44px] land:min-h-[36px]! rounded-xl px-6 flex items-center gap-1.5 font-display font-black italic text-sm uppercase tracking-wider ${
                   selectedStageUnlocked
                     ? 'glass-cta text-white cursor-pointer'
                     : 'bg-white/5 border border-white/10 text-slate-400 cursor-not-allowed'
@@ -1087,8 +1086,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
           </div>
 
           {/* Map Expansion Tiers Strip (Shows Coin-Unlocked Map Border Growth) */}
-          <div className="glass-card rounded-2xl p-3.5 sm:p-4 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="glass-card rounded-2xl p-3.5 sm:p-4 land:p-1.5! space-y-2.5 land:space-y-1! shrink-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 land:hidden">
               <div className="flex items-center gap-2">
                 <Maximize2 className="w-4 h-4 text-sky-300 shrink-0" />
                 <h2 className="font-display font-bold text-xs sm:text-sm text-white uppercase tracking-wider">
@@ -1100,14 +1099,14 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-5 land:grid-cols-5! gap-2 land:gap-1!">
               {MAP_EXPANSION_TIERS.map((tier) => {
                 const unlocked = lifetimeCoins >= tier.minCoins;
                 const active = currentBorderTier.tier === tier.tier;
                 return (
                   <div
                     key={tier.tier}
-                    className={`p-2.5 rounded-xl border flex flex-col justify-between gap-0.5 ${
+                    className={`p-2.5 land:p-1! rounded-xl border flex flex-col justify-between gap-0.5 ${
                       active
                         ? 'bg-amber-400/18 border-amber-300/70'
                         : unlocked
@@ -1142,8 +1141,8 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
       {/* TAB 3: SETTINGS */}
       {activeTab === 'settings' && (
         <main className="flex-1 overflow-y-auto no-scrollbar">
-          <div className="max-w-6xl mx-auto w-full px-3.5 sm:px-6 py-4 sm:py-6 space-y-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+          <div className="max-w-6xl mx-auto w-full px-3.5 sm:px-6 py-4 sm:py-6 land:py-2! space-y-4 land:space-y-2!">
+            <div className="grid grid-cols-1 lg:grid-cols-2 land:grid-cols-2! gap-4 land:gap-2! items-stretch">
               <div className="p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-4">
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-sm sm:text-base font-display font-bold text-white">
@@ -1477,12 +1476,6 @@ export const WorkspaceTabsView: React.FC<WorkspaceTabsViewProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
-                  <span className="text-xs font-semibold text-slate-300">
-                    Install / Android APK
-                  </span>
-                  <PWAInstallButton />
-                </div>
               </div>
             </div>
 

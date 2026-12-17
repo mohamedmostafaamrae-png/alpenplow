@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Short landscape screens (phones held sideways) vs. roomy desktop/tablet screens. */
+@custom-variant land (@media (orientation: landscape) and (max-height: 560px));
+@custom-variant desk (@media (min-width: 768px) and (min-height: 561px));
+
 @layer base {
   :root {
     --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;

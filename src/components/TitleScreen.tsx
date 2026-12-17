@@ -11,7 +11,6 @@ import {
   VolumeX,
   Wrench,
 } from 'lucide-react';
-import { PWAInstallButton } from './PWAInstallButton';
 
 interface TitleScreenProps {
   coins: number;
@@ -22,7 +21,9 @@ interface TitleScreenProps {
   vehicleName: string;
   muted: boolean;
   musicEnabled: boolean;
+  hasProgress: boolean;
   onStart: () => void;
+  onNewGame: () => void;
   onOpenShop: () => void;
   onOpenStages: () => void;
   onOpenSettings: () => void;
@@ -39,15 +40,19 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   vehicleName,
   muted,
   musicEnabled,
+  hasProgress,
   onStart,
+  onNewGame,
   onOpenShop,
   onOpenStages,
   onOpenSettings,
   onToggleMute,
   onToggleMusic,
 }) => {
+  const [choiceOpen, setChoiceOpen] = React.useState(false);
+  const [confirmNew, setConfirmNew] = React.useState(false);
   return (
-    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-4 sm:p-6 md:p-8 pt-safe pb-safe px-safe overflow-y-auto no-scrollbar">
+    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-4 sm:p-6 md:p-8 land:p-2.5! pt-safe pb-safe px-safe overflow-y-auto no-scrollbar">
       {/* Subtle Left Vignette for Crisp Menu Contrast while Keeping 3D Snowplow & Village Wide Open */}
       <div
         className="fixed inset-0 pointer-events-none"
@@ -110,12 +115,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       </div>
 
       {/* Left-Aligned Glass Menu Stack (Leaves 3D Truck Clear on Center-Right) */}
-      <div className="relative z-10 w-full max-w-[300px] sm:max-w-[345px] my-auto py-2 flex flex-col gap-3">
+      <div className="relative z-10 w-full max-w-[300px] sm:max-w-[345px] my-auto py-2 land:py-0! flex flex-col gap-3 land:gap-1.5!">
         {/* Alpine Emblem + Bold Italic Title + Amber Subtitle Ribbon */}
         <div className="pointer-events-none select-none mb-1">
           <svg
             viewBox="0 0 360 116"
-            className="w-full max-w-[325px] h-auto drop-shadow-[0_6px_18px_rgba(0,0,0,0.85)]"
+            className="w-full max-w-[325px] land:max-w-[200px]! h-auto drop-shadow-[0_6px_18px_rgba(0,0,0,0.85)]"
             role="img"
             aria-label="Alpenplow Snow Plow Simulator"
           >
@@ -189,8 +194,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         {/* Hero Glass CTA PLAY Button */}
         <button
           type="button"
-          onClick={onStart}
-          className="pointer-events-auto group w-full min-h-[54px] rounded-2xl glass-cta px-5 flex items-center justify-between gap-3 cursor-pointer"
+          onClick={() => (hasProgress ? setChoiceOpen(true) : onStart())}
+          className="pointer-events-auto group w-full min-h-[54px] land:min-h-[44px]! rounded-2xl glass-cta px-5 flex items-center justify-between gap-3 cursor-pointer"
         >
           <span className="flex items-center gap-3">
             <Play className="w-6 h-6 fill-white text-white shrink-0" />
@@ -204,11 +209,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </button>
 
         {/* Stacked Frosted Glass Menu Buttons */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 land:gap-1.5!">
           <button
             type="button"
             onClick={onOpenShop}
-            className="pointer-events-auto group w-full min-h-[44px] rounded-xl glass-btn px-4 flex items-center justify-between cursor-pointer"
+            className="pointer-events-auto group w-full min-h-[44px] land:min-h-[36px]! rounded-xl glass-btn px-4 flex items-center justify-between cursor-pointer"
           >
             <span className="flex items-center gap-3">
               <Wrench className="w-4 h-4 text-amber-300 shrink-0" />
@@ -224,7 +229,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           <button
             type="button"
             onClick={onOpenStages}
-            className="pointer-events-auto group w-full min-h-[44px] rounded-xl glass-btn px-4 flex items-center justify-between cursor-pointer"
+            className="pointer-events-auto group w-full min-h-[44px] land:min-h-[36px]! rounded-xl glass-btn px-4 flex items-center justify-between cursor-pointer"
           >
             <span className="flex items-center gap-3">
               <MapPin className="w-4 h-4 text-sky-300 shrink-0" />
@@ -240,7 +245,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           <button
             type="button"
             onClick={onOpenSettings}
-            className="pointer-events-auto group w-full min-h-[44px] rounded-xl glass-btn px-4 flex items-center justify-between cursor-pointer"
+            className="pointer-events-auto group w-full min-h-[44px] land:min-h-[36px]! rounded-xl glass-btn px-4 flex items-center justify-between cursor-pointer"
           >
             <span className="flex items-center gap-3">
               <Settings className="w-4 h-4 text-slate-200 shrink-0" />
@@ -250,7 +255,6 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             </span>
           </button>
 
-          <PWAInstallButton variant="skewed" />
         </div>
       </div>
 
@@ -268,6 +272,74 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           <div className="w-2 self-stretch bg-gradient-to-b from-amber-300 to-orange-500" />
         </div>
       </div>
+      {choiceOpen && (
+        <div className="fixed inset-0 z-30 pointer-events-auto flex items-center justify-center bg-black/65 p-4 pt-safe pb-safe">
+          <div className="w-full max-w-[360px] max-h-full overflow-y-auto no-scrollbar rounded-3xl glass-panel p-4 sm:p-5">
+            <div className="font-display font-black italic text-lg text-white uppercase tracking-wider text-center">
+              {confirmNew ? 'Erase progress?' : 'Saved game found'}
+            </div>
+            <p className="mt-1 mb-3 text-center text-xs text-slate-300">
+              {confirmNew
+                ? 'Your coins, trucks, upgrades and cleared levels will be deleted. This cannot be undone.'
+                : `Level ${shiftNumber} · ${mapName} · $${coins.toLocaleString()} saved`}
+            </p>
+            <div className="flex flex-col gap-2">
+              {!confirmNew ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setChoiceOpen(false);
+                      onStart();
+                    }}
+                    className="w-full min-h-[48px] rounded-2xl glass-cta px-4 font-display font-black italic tracking-wider text-white uppercase cursor-pointer"
+                  >
+                    Continue
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmNew(true)}
+                    className="w-full min-h-[44px] rounded-xl glass-btn px-4 font-display font-bold text-xs tracking-wider text-white uppercase cursor-pointer"
+                  >
+                    Start over
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setChoiceOpen(false);
+                      setConfirmNew(false);
+                      onNewGame();
+                    }}
+                    className="w-full min-h-[48px] rounded-2xl bg-red-600 hover:bg-red-500 px-4 font-display font-black tracking-wider text-white uppercase cursor-pointer"
+                  >
+                    Yes, erase and restart
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmNew(false)}
+                    className="w-full min-h-[44px] rounded-xl glass-btn px-4 font-display font-bold text-xs tracking-wider text-white uppercase cursor-pointer"
+                  >
+                    Keep my progress
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setChoiceOpen(false);
+                  setConfirmNew(false);
+                }}
+                className="w-full min-h-[40px] rounded-xl px-4 text-xs font-semibold text-slate-300 cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

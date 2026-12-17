@@ -14,10 +14,10 @@ export interface PaintOption {
 
 export const PAINT_OPTIONS: PaintOption[] = [
   { id: 'rescue', name: 'Rescue Orange', hex: '#e85d26', accentHex: '#f6b93b', cost: 0 },
-  { id: 'pine', name: 'Alpine Pine', hex: '#2e6f56', accentHex: '#e9c46a', cost: 120 },
-  { id: 'glacier', name: 'Glacier Blue', hex: '#2c7da0', accentHex: '#a9d6e5', cost: 180 },
-  { id: 'cocoa', name: 'Timber Cocoa', hex: '#7c4d3a', accentHex: '#f4a261', cost: 240 },
-  { id: 'gold', name: 'Summit Gold', hex: '#d99b26', accentHex: '#fff3b0', cost: 400 },
+  { id: 'pine', name: 'Alpine Pine', hex: '#2e6f56', accentHex: '#e9c46a', cost: 180 },
+  { id: 'glacier', name: 'Glacier Blue', hex: '#2c7da0', accentHex: '#a9d6e5', cost: 270 },
+  { id: 'cocoa', name: 'Timber Cocoa', hex: '#7c4d3a', accentHex: '#f4a261', cost: 360 },
+  { id: 'gold', name: 'Summit Gold', hex: '#d99b26', accentHex: '#fff3b0', cost: 600 },
 ];
 
 export type WheelStyleId = 'standard' | 'studded' | 'monster' | 'tracks';
@@ -46,7 +46,7 @@ export const WHEEL_OPTIONS: WheelStyleSpec[] = [
     id: 'studded',
     name: 'Steel Chain Tires',
     tagline: 'Wrapped steel snow chains that bite into ice for sharp drift control.',
-    cost: 150,
+    cost: 220,
     gripBonus: 0.22,
     torqueBonus: 0.12,
     speedBonus: 0.4,
@@ -55,7 +55,7 @@ export const WHEEL_OPTIONS: WheelStyleSpec[] = [
     id: 'monster',
     name: 'Wide Snow Balloons',
     tagline: 'Deep-lugged wide flotation tires with beadlock rims for fast plowing.',
-    cost: 320,
+    cost: 480,
     gripBonus: 0.18,
     torqueBonus: 0.25,
     speedBonus: 1.8,
@@ -64,7 +64,7 @@ export const WHEEL_OPTIONS: WheelStyleSpec[] = [
     id: 'tracks',
     name: 'Excavator Tank Tracks',
     tagline: 'Heavy caterpillar tread tracks with bogies & grousers—zero snow bog-down.',
-    cost: 540,
+    cost: 810,
     gripBonus: 0.45,
     torqueBonus: 0.55,
     speedBonus: 0.9,
@@ -101,7 +101,7 @@ export const VEHICLES: VehicleSpec[] = [
     id: 'unimog',
     name: 'Alpine Unimog Snowcat',
     tagline: 'Cab-over mountain hauler with V-plow wings, floodlights, and dual axles.',
-    cost: 480,
+    cost: 720,
     baseBladeWidth: 4.5,
     speedBonus: 2.2,
     torqueBonus: 1.35,
@@ -112,7 +112,7 @@ export const VEHICLES: VehicleSpec[] = [
     id: 'bulldozer',
     name: 'Titan Heavy Dozer',
     tagline: 'Armored snow crawler with ROPS cage, giant scoop blade, and dual beacons.',
-    cost: 1150,
+    cost: 1720,
     baseBladeWidth: 5.4,
     speedBonus: 1.6,
     torqueBonus: 1.85,
@@ -139,7 +139,7 @@ export const UPGRADE_SPECS: UpgradeSpec[] = [
     name: 'Wide Plow & Wing Kit',
     shortDesc: 'Expands moldboard span and adds reinforced side snow wings.',
     maxLevel: 5,
-    baseCost: 75,
+    baseCost: 120,
     costMultiplier: 1.65,
     effectLabel: (lvl, v) => `${(v.baseBladeWidth + (lvl - 1) * 0.65).toFixed(1)}m span`,
   },
@@ -148,7 +148,7 @@ export const UPGRADE_SPECS: UpgradeSpec[] = [
     name: 'Turbo Diesel Engine',
     shortDesc: 'Increases top speed, climb torque, and deep-drift push power.',
     maxLevel: 5,
-    baseCost: 85,
+    baseCost: 135,
     costMultiplier: 1.65,
     effectLabel: (lvl, v) => `${Math.round((16.5 + v.speedBonus + (lvl - 1) * 2.8) * 2.1)} km/h`,
   },
@@ -157,7 +157,7 @@ export const UPGRADE_SPECS: UpgradeSpec[] = [
     name: 'Traction & Drift Tuning',
     shortDesc: 'Sharpens cornering control and raises drift combo coin payout.',
     maxLevel: 5,
-    baseCost: 70,
+    baseCost: 110,
     costMultiplier: 1.6,
     effectLabel: (lvl) => `+${(lvl - 1) * 25}% combo`,
   },
@@ -166,7 +166,7 @@ export const UPGRADE_SPECS: UpgradeSpec[] = [
     name: 'Heated Salt Spreader',
     shortDesc: 'Spreads warm brine behind the machine to melt bonus snow trails.',
     maxLevel: 5,
-    baseCost: 100,
+    baseCost: 160,
     costMultiplier: 1.7,
     effectLabel: (lvl) => (lvl === 1 ? 'Standby' : `Lv ${lvl - 1} trail`),
   },
@@ -175,7 +175,7 @@ export const UPGRADE_SPECS: UpgradeSpec[] = [
     name: 'Tip Jar & Magnet',
     shortDesc: 'Pulls nearby villager tips and boosts coins earned per cleared meter.',
     maxLevel: 5,
-    baseCost: 90,
+    baseCost: 145,
     costMultiplier: 1.65,
     effectLabel: (lvl, v) => `${((1 + (lvl - 1) * 0.25) * v.payoutMult).toFixed(2)}x pay`,
   },
@@ -444,3 +444,16 @@ export interface HudSnapshot {
 export function getUpgradeCost(spec: UpgradeSpec, currentLevel: number): number {
   return Math.round(spec.baseCost * Math.pow(spec.costMultiplier, currentLevel - 1));
 }
+
+/**
+ * Economy tuning. Coins are only banked when a stage is completed (see GameEngine /
+ * App.onShiftComplete); everything earned while driving is pending and is lost if the
+ * player quits or restarts the stage.
+ */
+export const ECONOMY = {
+  perClearedCell: 0.24,
+  villagerTip: 10,
+  snowdriftBust: 14,
+  driftBankRatio: 0.3,
+  stageBonusScale: 0.6,
+} as const;

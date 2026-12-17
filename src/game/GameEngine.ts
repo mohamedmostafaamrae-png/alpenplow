@@ -21,6 +21,7 @@ import {
 } from './textures';
 import {
   CameraMode,
+  ECONOMY,
   GamePhase,
   getExpansionTierForCoins,
   GraphicsQuality,
@@ -1633,7 +1634,7 @@ export class GameEngine {
     if (sweep.newlyClearedCells > 0) {
       const tireComboBonus = 1 + (this.upgrades.tires - 1) * 0.35;
       const mult = this.driftCombo > 1 ? 1 + (this.driftCombo - 1) * 0.35 * tireComboBonus : 1;
-      const earned = Math.max(1, Math.round(sweep.newlyClearedCells * 0.72 * coinMult * mult));
+      const earned = Math.max(1, Math.round(sweep.newlyClearedCells * ECONOMY.perClearedCell * coinMult * mult));
       this.coinsEarnedThisShift += earned;
       this.callbacks.onCoinsEarned(earned);
 
@@ -1660,7 +1661,7 @@ export class GameEngine {
       this.currentExpansionTier.boundZ
     );
     if (pedHit) {
-      this.callbacks.onCoinsPenalty?.(pedHit.penaltyCoins);
+      this.coinsEarnedThisShift = Math.max(0, this.coinsEarnedThisShift - pedHit.penaltyCoins);
       this.driftPendingPoints = 0;
       this.driftCombo = 1;
       this.driftComboTimer = 0;
@@ -1707,7 +1708,7 @@ export class GameEngine {
         clearedPercent: clearedPct,
         timeSeconds: this.shiftTimeSeconds,
         coinsEarned: this.coinsEarnedThisShift,
-        bonusReward: shift.bonusReward,
+        bonusReward: Math.round(shift.bonusReward * ECONOMY.stageBonusScale),
       });
       return;
     }
@@ -1722,7 +1723,7 @@ export class GameEngine {
   }
 
   private bankDriftCombo(): void {
-    const bankedCoins = Math.round(this.driftPendingPoints * 0.55);
+    const bankedCoins = Math.round(this.driftPendingPoints * ECONOMY.driftBankRatio);
     if (bankedCoins >= 4) {
       this.coinsEarnedThisShift += bankedCoins;
       this.callbacks.onCoinsEarned(bankedCoins, this.driftCombo);
@@ -1783,7 +1784,7 @@ export class GameEngine {
         tip.collected = true;
         tip.mesh.visible = false;
         this.tipsCollected++;
-        const bonus = Math.round(25 * coinMult);
+        const bonus = Math.round(ECONOMY.villagerTip * coinMult);
         this.coinsEarnedThisShift += bonus;
         this.callbacks.onCoinsEarned(bonus);
         this.sound.playPickupChime();
@@ -1814,7 +1815,7 @@ export class GameEngine {
       if (dist < 2.65) {
         drift.cleared = true;
         drift.mesh.visible = false;
-        const reward = Math.round(35 * coinMult);
+        const reward = Math.round(ECONOMY.snowdriftBust * coinMult);
         this.coinsEarnedThisShift += reward;
         this.boostCharge = Math.min(1, this.boostCharge + 0.18);
         this.callbacks.onCoinsEarned(reward);

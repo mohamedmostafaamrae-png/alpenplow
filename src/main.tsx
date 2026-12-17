@@ -12,18 +12,7 @@ import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import './index.css';
 
-declare global {
-  interface Window {
-    __deferredPwaPrompt?: Event | null;
-  }
-}
-
 if (typeof window !== 'undefined') {
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    window.__deferredPwaPrompt = e;
-  });
-
   if (Capacitor.isNativePlatform()) {
     // Android app: assets ship inside the APK, so no service worker is needed.
     // Hide the status bar for a full-screen game experience.

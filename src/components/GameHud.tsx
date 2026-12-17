@@ -65,11 +65,11 @@ export const GameHud: React.FC<GameHudProps> = ({
 }) => {
   const [menuExpanded, setMenuExpanded] = useState(false);
   const [isCompactViewport, setIsCompactViewport] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+    typeof window !== 'undefined' ? window.innerWidth < 640 || window.innerHeight < 480 : false
   );
 
   useEffect(() => {
-    const onResize = () => setIsCompactViewport(window.innerWidth < 640);
+    const onResize = () => setIsCompactViewport(window.innerWidth < 640 || window.innerHeight < 480);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
@@ -127,9 +127,12 @@ export const GameHud: React.FC<GameHudProps> = ({
                 <span className="text-amber-300">{hud.targetPercent}%</span>
               </span>
 
-              <span className="inline-flex items-center gap-1 font-bold text-amber-300">
+              <span
+                title="Paid out when the stage is completed"
+                className="inline-flex items-center gap-1 font-bold text-amber-300"
+              >
                 <Coins className="w-3.5 h-3.5 shrink-0" />
-                ${coins.toLocaleString()}
+                +${coins.toLocaleString()}
               </span>
 
               <span className="hidden md:inline-flex items-center gap-0.5 text-[10px] font-semibold text-sky-300">
@@ -289,7 +292,7 @@ export const GameHud: React.FC<GameHudProps> = ({
       </div>
 
       {/* Speedometer — ALWAYS fixed at Bottom-Center across all control modes */}
-      <div className="fixed left-1/2 -translate-x-1/2 bottom-2 sm:bottom-3.5 z-10 pointer-events-none pb-safe">
+      <div className="fixed left-1/2 -translate-x-1/2 bottom-2 sm:bottom-3.5 z-10 pointer-events-none pb-safe land:scale-[0.7] land:origin-bottom">
         <AnalogSpeedometer
           speedKmh={hud.speedKmh}
           rpmRatio={hud.rpmRatio}

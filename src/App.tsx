@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameHud } from './components/GameHud';
 import { MobileControls } from './components/MobileControls';
 import { PauseModal, ShiftCompleteModal } from './components/Overlays';
-import { OfflineIndicator } from './components/PWAInstallButton';
 import { menuMusic } from './game/menuMusic';
 import { TitleScreen } from './components/TitleScreen';
 import { WorkspaceTabId, WorkspaceTabsView } from './components/WorkspaceTabsView';
@@ -237,19 +236,10 @@ export default function App() {
       onHudUpdate: (snapshot) => {
         setHud(snapshot);
       },
-      onCoinsEarned: (amount, newCombo) => {
-        setSave((prev) => ({
-          ...prev,
-          coins: prev.coins + amount,
-          lifetimeCoins: prev.lifetimeCoins + amount,
-          bestCombo: newCombo && newCombo > prev.bestCombo ? newCombo : prev.bestCombo,
-        }));
-      },
-      onCoinsPenalty: (amount) => {
-        setSave((prev) => ({
-          ...prev,
-          coins: Math.max(0, prev.coins - amount),
-        }));
+      // Coins are pending during a stage and only banked in onShiftComplete below.
+      onCoinsEarned: (_amount, newCombo) => {
+        if (!newCombo) return;
+        setSave((prev) => (newCombo > prev.bestCombo ? { ...prev, bestCombo: newCombo } : prev));
       },
       onShiftComplete: (summary) => {
         setSave((prev) => {
@@ -262,8 +252,8 @@ export default function App() {
             : [...prev.completedStages, prev.shiftIndex];
           return {
             ...prev,
-            coins: prev.coins + summary.bonusReward,
-            lifetimeCoins: prev.lifetimeCoins + summary.bonusReward,
+            coins: prev.coins + summary.coinsEarned + summary.bonusReward,
+            lifetimeCoins: prev.lifetimeCoins + summary.coinsEarned + summary.bonusReward,
             unlockedStageMax: nextUnlocked,
             completedStages: completed,
           };
@@ -349,6 +339,30 @@ export default function App() {
 
   const handleStartGame = useCallback(() => {
     engineRef.current?.sound.unlock();
+    setWorkspaceTab(null);
+    setPhase('playing');
+  }, []);
+
+  // Start a fresh career but keep the player's audio / display / control settings.
+  const handleNewGame = useCallback(() => {
+    engineRef.current?.sound.unlock();
+    setSave((prev) => ({
+      ...DEFAULT_SAVE,
+      muted: prev.muted,
+      volume: prev.volume,
+      musicEnabled: prev.musicEnabled,
+      musicVolume: prev.musicVolume,
+      radioStation: prev.radioStation,
+      quality: prev.quality,
+      cameraZoom: prev.cameraZoom,
+      cameraMode: prev.cameraMode,
+      touchMode: prev.touchMode,
+      controlLayout: prev.controlLayout,
+      steeringMode: prev.steeringMode,
+      invertSteering: prev.invertSteering,
+    }));
+    engineRef.current?.loadShift(0, true);
+    setShiftSummary(null);
     setWorkspaceTab(null);
     setPhase('playing');
   }, []);
@@ -487,6 +501,14 @@ export default function App() {
     setPhase('title');
   }, []);
 
+  const hasProgress =
+    save.completedStages.length > 0 ||
+    save.lifetimeCoins > 0 ||
+    save.ownedVehicles.length > 1 ||
+    save.ownedWheels.length > 1 ||
+    save.ownedPaints.length > 1 ||
+    Object.values(save.upgrades).some((lvl) => lvl > 1);
+
   const effectiveTouchMode: 'joystick' | 'buttons' | null =
     save.touchMode === 'off'
       ? null
@@ -515,7 +537,9 @@ export default function App() {
           vehicleName={activeVehicleSpec.name}
           muted={save.muted}
           musicEnabled={save.musicEnabled}
+          hasProgress={hasProgress}
           onStart={handleStartGame}
+          onNewGame={handleNewGame}
           onOpenShop={() => handleOpenWorkspace('mods', 'title')}
           onOpenStages={() => handleOpenWorkspace('stages', 'title')}
           onOpenSettings={() => handleOpenWorkspace('settings', 'title')}
@@ -530,7 +554,7 @@ export default function App() {
         <>
           <GameHud
             shift={activeShift}
-            coins={save.coins}
+            coins={hud.coinsEarnedThisShift}
             hud={hud}
             muted={save.muted}
             musicEnabled={save.musicEnabled}
@@ -646,7 +670,6 @@ export default function App() {
           onResetSave={handleResetSave}
         />
       )}
-      <OfflineIndicator />
     </div>
   );
 }
