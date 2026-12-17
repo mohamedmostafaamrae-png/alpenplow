@@ -248,3 +248,36 @@
 .settings-frame input[type="range"] { -webkit-appearance: none; appearance: none; height: 14px; border-radius: 9px; background: linear-gradient(90deg,#ffb23d 0,#f27a12 var(--fill,50%),#0a1426 var(--fill,50%)); box-shadow: inset 0 2px 4px rgba(0,0,0,.6), 0 0 0 2px #050c1a, 0 1px 0 2px rgba(255,255,255,.12); accent-color: #f27a12; }
 .settings-frame input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,#dbe6fb 55%,#8ea4c8); border: 3px solid #f27a12; box-shadow: 0 2px 0 #7a3504, 0 3px 6px rgba(0,0,0,.5); }
 .settings-frame input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #dbe6fb; border: 3px solid #f27a12; }
+
+/* ===== Palette v2: Fjord teal + Glacier cyan, with Rescue orange kept for the hero action ===== */
+:root {
+  --fj-950: #071a22; --fj-900: #0b2530; --fj-800: #103642; --fj-700: #17505f;
+  --gl-300: #8ff0f7; --gl-400: #43d6e4; --gl-500: #1fb3c8; --gl-700: #0f7186;
+  --ro-400: #ff9a3c; --ro-500: #f27a12; --ro-700: #b44d05;
+}
+/* Chamfered plates (cut corners) instead of soft rounded pills; depth through drop-shadow since clip-path hides box-shadow */
+.tile, .opt-on, .opt-off, .glass-btn, .glass-btn-amber, .glass-cta {
+  --cut: 10px;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+  border-radius: 0 !important;
+}
+.tile { background: linear-gradient(180deg, var(--fj-700), var(--fj-800) 55%, var(--fj-900)); box-shadow: inset 0 2px 0 rgba(143,240,247,.28), inset 0 -3px 0 rgba(0,0,0,.35); }
+.tile[data-active="true"] { background: linear-gradient(180deg, var(--gl-300), var(--gl-400) 40%, var(--gl-500)); box-shadow: inset 0 2px 0 rgba(255,255,255,.65), inset 0 -4px 0 var(--gl-700); color: #03222a; }
+.tile:active { transform: translateY(2px); box-shadow: inset 0 2px 0 rgba(143,240,247,.2), inset 0 -1px 0 rgba(0,0,0,.35); }
+.opt-off { background: linear-gradient(180deg, var(--fj-700), var(--fj-900)); color: #d8f3f6; box-shadow: inset 0 2px 0 rgba(143,240,247,.25), inset 0 -3px 0 rgba(0,0,0,.4); }
+.opt-on { background: linear-gradient(180deg, var(--gl-300), var(--gl-400) 40%, var(--gl-500)); color: #03222a; box-shadow: inset 0 2px 0 rgba(255,255,255,.65), inset 0 -3px 0 var(--gl-700); }
+.glass-btn { background: linear-gradient(180deg, var(--fj-700), var(--fj-900)) !important; box-shadow: inset 0 2px 0 rgba(143,240,247,.25), inset 0 -3px 0 rgba(0,0,0,.4) !important; }
+.glass-btn-amber { background: linear-gradient(180deg, var(--gl-300), var(--gl-400) 40%, var(--gl-500)) !important; color: #03222a !important; box-shadow: inset 0 2px 0 rgba(255,255,255,.65), inset 0 -3px 0 var(--gl-700) !important; }
+.glass-btn-amber * { color: #03222a; }
+.glass-cta { background: linear-gradient(180deg, var(--ro-400), var(--ro-500) 55%, var(--ro-700)) !important; box-shadow: inset 0 2px 0 rgba(255,255,255,.5), inset 0 -4px 0 #7a3504 !important; }
+.btn-go { clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); border-radius: 0 !important; box-shadow: inset 0 2px 0 rgba(255,255,255,.5), inset 0 -3px 0 #14500d; }
+/* Panels */
+.settings-frame, .panel-frame { border-color: var(--gl-500); background: linear-gradient(180deg, var(--fj-800), var(--fj-950)); box-shadow: 0 0 0 2px var(--gl-700), 0 10px 24px rgba(1,10,14,.6); }
+.settings-head { background: linear-gradient(180deg, var(--gl-400), var(--gl-500) 55%, var(--gl-700)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 0 #07424f; }
+.settings-head span { text-shadow: 0 2px 0 rgba(3,34,42,.7); }
+.settings-frame .glass-card { background: rgba(4,16,22,.66) !important; box-shadow: inset 0 2px 6px rgba(0,0,0,.55), inset 0 0 0 1px rgba(67,214,228,.28) !important; }
+.settings-frame input[type="range"] { background: linear-gradient(90deg, var(--gl-300) 0, var(--gl-500) var(--fill,50%), #061218 var(--fill,50%)); accent-color: var(--gl-500); }
+.settings-frame input[type="range"]::-webkit-slider-thumb { border-color: var(--gl-500); box-shadow: 0 2px 0 var(--gl-700), 0 3px 6px rgba(0,0,0,.5); }
+.glass-cta, .glass-cta * { color: #2a1200 !important; text-shadow: none !important; }
+.settings-head span { color: #03222a !important; text-shadow: 0 1px 0 rgba(255,255,255,.35) !important; }
+.btn-go, .btn-go * { color: #04210a !important; text-shadow: none !important; }
